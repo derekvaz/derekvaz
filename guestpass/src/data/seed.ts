@@ -4,6 +4,8 @@ import type { Category, GPEvent, Profile } from './types';
 // Demo content echoes the Figma concept (Oishi @ 915 Dupont, Toronto's Brockton Village area).
 // Dates are relative to "now" so Today / Tomorrow / Weekend always have something to show.
 
+const ASSETS = `${import.meta.env.BASE_URL}assets/`;
+
 export const SEED_HOSTS: Profile[] = [
   { id: 'host-oishi', handle: 'oishi', displayName: 'Oishi', bio: 'Listening bar on Dupont.', avatarUrl: null, createdAt: '2026-01-01T00:00:00Z' },
   { id: 'host-brockton', handle: 'brocktoncollective', displayName: 'Brockton Collective', bio: 'Neighbourhood arts and gatherings.', avatarUrl: null, createdAt: '2026-01-01T00:00:00Z' },
@@ -28,9 +30,9 @@ interface SeedSpec {
 }
 
 const SPECS: SeedSpec[] = [
-  { title: 'Oishi', venue: '915 Dupont', address: '915 Dupont St, Toronto', lat: 43.6713, lng: -79.4342, dayOffset: 0, hour: 20, hours: 4, tags: ['Live DJ', 'Jazz', 'Neo-soul', 'Disco'], category: 'music', hostId: 'host-oishi', image: '/assets/oishi.png', description: 'Vinyl all night in the listening room. Small plates from the kitchen until midnight.' },
-  { title: 'Late Night Records', venue: '915 Dupont', address: '915 Dupont St, Toronto', lat: 43.6713, lng: -79.4342, dayOffset: 0, hour: 22, hours: 3, tags: ['Jazz', 'Neo-soul', 'Disco'], category: 'music', hostId: 'host-oishi', image: '/assets/oishi.png', badge: 'limited', description: 'Bring a record, play a record. Limited room, first come first served.' },
-  { title: 'Block Party', venue: 'Brockton Village', address: 'Dundas St W & Brock Ave, Toronto', lat: 43.6497, lng: -79.4333, dayOffset: 1, hour: 14, hours: 6, tags: ['Outdoor', 'DJ', 'All ages'], category: 'community', hostId: 'host-brockton', image: '/assets/splash.png', badge: 'limited', description: 'Street closed, speakers out. Local vendors and neighbours all afternoon.' },
+  { title: 'Oishi', venue: '915 Dupont', address: '915 Dupont St, Toronto', lat: 43.6713, lng: -79.4342, dayOffset: 0, hour: 20, hours: 4, tags: ['Live DJ', 'Jazz', 'Neo-soul', 'Disco'], category: 'music', hostId: 'host-oishi', image: ASSETS + 'oishi.png', description: 'Vinyl all night in the listening room. Small plates from the kitchen until midnight.' },
+  { title: 'Late Night Records', venue: '915 Dupont', address: '915 Dupont St, Toronto', lat: 43.6713, lng: -79.4342, dayOffset: 0, hour: 22, hours: 3, tags: ['Jazz', 'Neo-soul', 'Disco'], category: 'music', hostId: 'host-oishi', image: ASSETS + 'oishi.png', badge: 'limited', description: 'Bring a record, play a record. Limited room, first come first served.' },
+  { title: 'Block Party', venue: 'Brockton Village', address: 'Dundas St W & Brock Ave, Toronto', lat: 43.6497, lng: -79.4333, dayOffset: 1, hour: 14, hours: 6, tags: ['Outdoor', 'DJ', 'All ages'], category: 'community', hostId: 'host-brockton', image: ASSETS + 'splash.png', badge: 'limited', description: 'Street closed, speakers out. Local vendors and neighbours all afternoon.' },
   { title: 'Sunday Market', venue: 'Dundas West', address: '1700 Dundas St W, Toronto', lat: 43.6505, lng: -79.4405, dayOffset: 'sun', hour: 11, hours: 5, tags: ['Food', 'Makers'], category: 'food', hostId: 'host-market', badge: 'limited', description: 'Thirty vendors, coffee, pastries and a little live music.' },
   { title: 'Dumpling Fest', venue: 'Sorauren Park', address: '50 Wabash Ave, Toronto', lat: 43.6495, lng: -79.4448, dayOffset: 'sat', hour: 12, hours: 6, tags: ['Food', 'Family'], category: 'food', hostId: 'host-market', description: 'Every fold you can think of, from a dozen kitchens.' },
   { title: 'Kids Paint Morning', venue: 'Brockton Studio', address: '1150 Dundas St W, Toronto', lat: 43.6497, lng: -79.4236, dayOffset: 'sat', hour: 10, hours: 2, tags: ['Kids', 'Art'], category: 'family', hostId: 'host-brockton', badge: 'limited', description: 'Aprons on. Paint, paper and snacks provided.' },

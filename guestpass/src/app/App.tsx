@@ -1,5 +1,5 @@
 import { lazy, Suspense, type ReactNode } from 'react';
-import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, MemoryRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider, useAuth } from './AuthProvider';
 import { Splash } from '../features/onboarding/Splash';
@@ -54,11 +54,14 @@ function Fallback() {
   );
 }
 
+// A preview host owns the page URL, so routes live in memory there.
+const Router = import.meta.env.MODE === 'preview-page' ? MemoryRouter : BrowserRouter;
+
 export function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
-        <BrowserRouter>
+        <Router>
           <Suspense fallback={<Fallback />}>
             <Routes>
               <Route path="/" element={<GuestOnly><Splash /></GuestOnly>} />
@@ -85,7 +88,7 @@ export function App() {
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>
-        </BrowserRouter>
+        </Router>
       </AuthProvider>
     </QueryClientProvider>
   );

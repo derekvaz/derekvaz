@@ -6,3 +6,4 @@ dev-dist
 e2e/screenshots
 *.log
 tsconfig.tsbuildinfo
+dist-preview

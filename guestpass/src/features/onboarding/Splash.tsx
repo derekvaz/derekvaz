@@ -7,7 +7,7 @@ import s from './onboarding.module.css';
 export function Splash() {
   return (
     <main className={s.splash}>
-      <img className={s.bg} src="/assets/splash.png" alt="" aria-hidden />
+      <img className={s.bg} src={`${import.meta.env.BASE_URL}assets/splash.png`} alt="" aria-hidden />
       <div className={s.brand}>
         <LogoMark />
         <h1 className={s.brandName}>guestpass</h1>

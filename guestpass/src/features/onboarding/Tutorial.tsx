@@ -13,7 +13,7 @@ const SLIDES = [
     title: 'Find things to do nearby',
     body: 'Parties, markets, meetups and quiet nights out, a short walk or drive from you.',
     art: (
-      <div className={s.slideArt} style={{ background: 'url(/assets/oishi.png) center/cover' }} aria-hidden />
+      <div className={s.slideArt} style={{ background: `url(${import.meta.env.BASE_URL}assets/oishi.png) center/cover` }} aria-hidden />
     ),
   },
   {

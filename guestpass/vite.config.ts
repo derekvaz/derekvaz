@@ -3,10 +3,14 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
-export default defineConfig({
+// `vite build --mode preview-page` makes a self-contained build for hosts that serve the app
+// from a sub-path and block service workers (e.g. a shared preview link).
+export default defineConfig(({ mode }) => ({
+  base: mode === 'preview-page' ? './' : '/',
   plugins: [
     react(),
     VitePWA({
+      disable: mode === 'preview-page',
       registerType: 'autoUpdate',
       includeAssets: ['logo-white.svg', 'assets/*'],
       manifest: {
@@ -33,4 +37,4 @@ export default defineConfig({
     setupFiles: ['./src/test/setup.ts'],
     include: ['src/**/*.test.{ts,tsx}'],
   },
-});
+}));
