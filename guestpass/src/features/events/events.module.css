@@ -1,0 +1,273 @@
+.hero {
+  position: relative;
+  margin: calc(-1 * (env(safe-area-inset-top) + 60px)) 0 0;
+  height: 420px;
+  overflow: hidden;
+  background: var(--surface-raised);
+}
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 40%, #000 100%);
+}
+.heroFallback {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(120% 90% at 20% 10%, var(--primary-auburn) 0%, #111 75%);
+}
+.heroInfo {
+  position: absolute;
+  left: var(--space-5);
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.title {
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.venue {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1.25rem;
+  margin: 0;
+}
+.body {
+  padding: var(--space-5) var(--space-5) calc(140px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.facts {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+.fact {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+.fact dt {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+.fact dd {
+  margin: 0;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.tag {
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.desc {
+  margin: 0;
+  white-space: pre-wrap;
+  color: #e5e5e5;
+}
+.host {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.cta {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: min(100%, var(--app-max));
+  padding: var(--space-4) var(--space-5) calc(var(--space-5) + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, #000 70%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  z-index: 15;
+}
+.ctaRow {
+  display: flex;
+  gap: var(--space-2);
+}
+.ctaRow > * {
+  flex: 1;
+}
+.canceledBanner {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+}
+
+/* Form */
+.form {
+  padding: var(--space-2) var(--space-5) calc(var(--space-10) + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+.row2 > * {
+  min-width: 0;
+}
+/* Native date-time pickers need ~220px each; only sit side by side when there is room. */
+@media (min-width: 460px) {
+  .row2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.imagePick {
+  position: relative;
+  height: 200px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  display: grid;
+  place-items: center;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.imagePick img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.imagePick input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.check {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  min-height: var(--tap);
+}
+.check input {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  accent-color: var(--secondary-yellow);
+}
+.fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.legend {
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: var(--space-2);
+}
+.radio {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.radio input {
+  accent-color: var(--secondary-yellow);
+  width: 20px;
+  height: 20px;
+}
+.radioDisabled {
+  opacity: 0.55;
+}
+
+/* Attendees / check-in */
+.attendee {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.attendeeName {
+  flex: 1;
+  min-width: 0;
+}
+.status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+}
+.statusIn {
+  background: rgba(76, 195, 138, 0.2);
+  color: var(--success);
+}
+.statusRemoved {
+  background: rgba(255, 107, 91, 0.15);
+  color: var(--danger);
+}
+.scanner {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #111;
+  aspect-ratio: 1;
+}
+.scanner video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+.stat {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  text-align: center;
+}
+.stat strong {
+  display: block;
+  font-size: 1.5rem;
+}
+.stat span {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}

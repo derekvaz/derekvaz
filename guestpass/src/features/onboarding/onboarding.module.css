@@ -1,0 +1,138 @@
+/* Splash (Figma 283:24) */
+.splash {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  background: #000;
+}
+.bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* the exported image already includes the 70% black overlay from the design */
+}
+.brand {
+  position: relative;
+  margin-top: max(30vh, 220px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 23px;
+  width: 120px;
+}
+.brandName {
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  margin: 0;
+}
+.tagline {
+  position: relative;
+  margin: var(--space-4) 0 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+.actions {
+  position: relative;
+  margin-top: auto;
+  width: 100%;
+  padding: 0 13px calc(56px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.signin {
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  padding: 12px;
+}
+
+/* Tutorial */
+.tutorial {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: calc(env(safe-area-inset-top) + var(--space-4)) var(--space-5) calc(var(--space-8) + env(safe-area-inset-bottom));
+}
+.skip {
+  align-self: flex-end;
+}
+.slide {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-4);
+}
+.slideArt {
+  height: 300px;
+  border-radius: var(--radius-xl);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.slideTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0;
+}
+.slideBody {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 1.0625rem;
+}
+.pager {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin: var(--space-6) 0;
+}
+.pip {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: #555;
+  transition: width var(--dur-base) var(--ease-in-out);
+}
+.pipActive {
+  width: 24px;
+  background: #fff;
+}
+
+/* Auth screens */
+.auth {
+  min-height: 100dvh;
+  padding: calc(env(safe-area-inset-top) + var(--space-4)) var(--space-5) calc(var(--space-8) + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+.authHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+.authFoot {
+  text-align: center;
+  color: var(--text-secondary);
+}
+.authFoot a {
+  color: #fff;
+  font-weight: 600;
+}
+.privacy {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  margin: 0;
+}

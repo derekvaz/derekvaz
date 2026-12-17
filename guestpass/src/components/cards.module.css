@@ -1,0 +1,301 @@
+/* Pass / Card anatomy from Figma components 334:204 (Large), 334:203 (Small), 334:202 (Micro), 377:382 (Badge). */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--neutral-95);
+  white-space: nowrap;
+}
+.limited {
+  background: var(--secondary-yellow);
+}
+.invite {
+  background: var(--secondary-pink);
+}
+.canceled {
+  background: var(--neutral-4);
+}
+
+.date {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 39.765px;
+  height: 39px;
+  padding: 4.588px 6.118px;
+  border-radius: 3.059px;
+  background: var(--neutral-4);
+  color: var(--neutral-95);
+  font-weight: 600;
+  text-transform: uppercase;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.dateMonth {
+  font-size: 9.176px;
+}
+.dateDay {
+  font-size: 17.588px;
+}
+
+/* Shared card shell */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.card:active {
+  transform: scale(0.98);
+}
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--surface-raised);
+}
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--card-overlay);
+}
+.fallbackMedia {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 20% 10%, var(--accent) 0%, #111 75%);
+}
+
+.title {
+  font-weight: 600;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.venue {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.tags {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--neutral-4);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+/* Large: 348 x 427, radius 20, padding 24 (left/top/bottom) */
+.large {
+  width: min(348px, calc(100vw - 45px));
+  height: 427px;
+  border-radius: var(--radius-xl);
+  padding: 24px 24px 24px 24px;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.large .info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 100%;
+}
+.large .details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 100%;
+}
+.large .title {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+.large .venue {
+  font-size: 1.25rem;
+}
+.large .tags {
+  font-size: 0.75rem;
+}
+
+/* Small: 227 x 278, radius 16.2, padding 16 */
+.small {
+  width: 227px;
+  height: 278px;
+  border-radius: 16.206px;
+  padding: 16px;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.small .info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 100%;
+}
+.small .details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 100%;
+}
+.small .title {
+  font-size: 1.25rem;
+}
+.small .venue {
+  font-size: 0.75rem;
+  line-height: 1;
+}
+.small .tags {
+  font-size: 0.625rem;
+}
+
+/* Micro: 282 x 120, radius 8, padding 12, solid brand color */
+.micro {
+  width: 282px;
+  height: 120px;
+  border-radius: var(--radius-md);
+  padding: 12px;
+  flex-direction: row;
+  gap: 8px;
+  background: var(--accent);
+}
+.micro .left {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.micro .right {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  text-align: right;
+}
+.micro .details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 100%;
+}
+.micro .title {
+  font-size: 1.25rem;
+}
+.micro .venue {
+  font-size: 0.75rem;
+  line-height: 1;
+}
+.micro .tags {
+  font-size: 0.625rem;
+  color: #fff;
+}
+
+.auburn {
+  --accent: var(--primary-auburn-aa);
+}
+.blue {
+  --accent: var(--primary-blue);
+}
+.green {
+  --accent: var(--primary-green-aa);
+}
+
+.isCanceled {
+  filter: grayscale(1);
+}
+.canceledNote {
+  position: absolute;
+  inset: auto 12px 12px auto;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Full-width list row used in Search, Nearby and My Passes */
+.row {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  min-height: 88px;
+}
+.rowThumb {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+  background: var(--accent);
+  display: grid;
+  place-items: center;
+}
+.rowThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rowBody {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.rowTitle {
+  font-weight: 600;
+  font-size: 1rem;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rowMeta {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rowAside {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-align: right;
+  flex-shrink: 0;
+}
