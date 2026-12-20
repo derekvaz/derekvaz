@@ -14,24 +14,35 @@
   --secondary-yellow: #f6e24f;
   --accent-blue: #0091ff;
   --fill-tertiary: #121212;
-  --label-control: #bfbfbf;
-  --chip-bg: #353535;
+  --label-control: #66605f; /* inactive tab label, 5.7:1 on the soft-white ground */
+  --chip-bg: #e8e6e6; /* selected chip and secondary button */
   /* WCAG AA variants for surfaces that carry small white text (Figma primaries measure 4.17:1 and 4.29:1). */
   --primary-auburn-aa: #c4441c; /* 5.0:1 with white */
   --primary-green-aa: #2a7a5b; /* 5.2:1 with white */
 
-  /* Color: semantic (dark mode first) */
-  --bg: #000000;
-  --surface: var(--fill-tertiary);
-  --surface-raised: #1d1d1f;
-  --text: #ffffff;
-  --text-secondary: #a8a8ad;
+  /* Color: semantic. Light theme on a soft-white ground (Figma Neutral/4), after
+     co-founder feedback (2026-12-20) that the all-black version felt too dark.
+     Photo cards, the splash and the event hero stay dark: their text sits on images. */
+  --bg: var(--neutral-4);
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --text: var(--neutral-95);
+  --text-secondary: #5c5658; /* 6.6:1 on --bg */
   --text-on-light: var(--neutral-95);
-  --border: #2c2c2e;
+  --text-on-media: #ffffff; /* text over photos and dark fills */
+  --border: #e3e0e1;
   --focus: var(--accent-blue);
-  --danger: #ff6b5b;
-  --success: #4cc38a;
+  --danger: #b3261e;
+  --success: #1d7347;
   --card-overlay: rgba(0, 0, 0, 0.2);
+  --track: #cfcbcc; /* inactive carousel dots, pager pips, sheet grabber */
+  --track-active: var(--neutral-95);
+  --glass: rgba(255, 255, 255, 0.8); /* floating tab bar */
+  --glass-edge: rgba(20, 14, 16, 0.08);
+  --glass-active: rgba(20, 14, 16, 0.07);
+  --skeleton-a: #ebe9e9;
+  --skeleton-b: #f7f6f6;
+  --scrim: rgba(20, 14, 16, 0.45);
 
   /* Type */
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;

@@ -57,7 +57,7 @@ export function Home() {
           <Icon name="menu" />
         </button>
         <Link to="/home" className={ui.topbarCenter} aria-label="Guestpass home">
-          <LogoMark height={40} />
+          <LogoMark height={40} tone="dark" />
         </Link>
         <Link to="/profile" className={ui.topbarRight} aria-label="Your profile">
           <Avatar name={profile.data?.displayName ?? '?'} src={profile.data?.avatarUrl} size={32} />

@@ -312,10 +312,11 @@ export function TabBar() {
   );
 }
 
-export function BackBar({ title, right }: { title?: string; right?: ReactNode }) {
+/** `overMedia`: the bar floats over a photo, so it gets a dark scrim in place of the page-coloured fade. */
+export function BackBar({ title, right, overMedia }: { title?: string; right?: ReactNode; overMedia?: boolean }) {
   const nav = useNavigate();
   return (
-    <header className={u.backBar}>
+    <header className={cx(u.backBar, overMedia && u.backBarMedia)}>
       <button
         type="button"
         className={cx(u.iconBtn, u.iconBtnFilled)}

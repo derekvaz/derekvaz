@@ -7,6 +7,7 @@
   align-items: center;
   overflow: hidden;
   background: #000;
+  color: var(--text-on-media);
 }
 .bg {
   position: absolute;
@@ -101,12 +102,12 @@
   width: 8px;
   height: 8px;
   border-radius: 4px;
-  background: #555;
+  background: var(--track);
   transition: width var(--dur-base) var(--ease-in-out);
 }
 .pipActive {
   width: 24px;
-  background: #fff;
+  background: var(--track-active);
 }
 
 /* Auth screens */
@@ -128,7 +129,7 @@
   color: var(--text-secondary);
 }
 .authFoot a {
-  color: #fff;
+  color: var(--text);
   font-weight: 600;
 }
 .privacy {

@@ -73,7 +73,7 @@ export function EventDetail() {
 
   return (
     <main>
-      <BackBar right={<IconButton icon="share" label="Share event" filled onClick={share} />} />
+      <BackBar overMedia right={<IconButton icon="share" label="Share event" filled onClick={share} />} />
       <div className={s.hero}>
         {e.imageUrl ? <img src={e.imageUrl} alt="" /> : <div className={s.heroFallback} />}
         <div className={s.heroInfo}>

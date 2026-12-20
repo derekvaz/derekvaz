@@ -70,18 +70,18 @@
 .meta {
   margin: 0;
   font-size: 0.875rem;
-  color: #555;
+  color: var(--text-secondary);
   text-align: center;
 }
 .checked {
   margin: var(--space-8) 0;
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--primary-green);
+  color: var(--primary-green-aa);
 }
 .void {
   margin: var(--space-8) 0;
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--primary-auburn);
+  color: var(--primary-auburn-aa);
 }
