@@ -291,7 +291,7 @@ textarea.input {
   left: 50%;
   bottom: 0;
   transform: translateX(-50%);
-  width: min(100%, var(--app-max));
+  width: 100%;
   height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
   padding: 18px 24px calc(18px + env(safe-area-inset-bottom));
   display: flex;
@@ -361,7 +361,7 @@ textarea.input {
   left: 50%;
   bottom: 0;
   transform: translateX(-50%);
-  width: min(100%, var(--app-max));
+  width: 100%;
   max-height: 85dvh;
   overflow: auto;
   background: var(--surface-raised);

@@ -2,10 +2,21 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: var(--space-2);
   margin-bottom: 20px;
+}
+/* Date chips scroll sideways on very narrow phones instead of widening the page. */
+.filters > :first-child {
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filters > :first-child::-webkit-scrollbar {
+  display: none;
 }
 .calendar {
   position: relative;
+  flex-shrink: 0;
 }
 .dateInput {
   position: absolute;
