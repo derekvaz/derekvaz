@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { api } from '../../data/client';
+import { api, isDemoBackend } from '../../data/client';
+import { DEMO_LOGINS, DEMO_PASSWORD } from '../../data/seed';
 import { Alert, BackBar, Button, Field } from '../../components/ui';
 import s from '../onboarding/onboarding.module.css';
 
@@ -52,6 +53,31 @@ export function SignIn() {
           Forgot password?
         </Link>
       </form>
+      {isDemoBackend && (
+        <section className={s.demoLogins} aria-labelledby="demo-logins">
+          <h2 id="demo-logins" className={s.demoTitle}>
+            Test accounts
+          </h2>
+          <p className={s.demoNote}>
+            Demo data only. Password for both: <span className="mono">{DEMO_PASSWORD}</span>
+          </p>
+          {DEMO_LOGINS.map((d) => (
+            <Button
+              key={d.email}
+              type="button"
+              variant="secondary"
+              block
+              onClick={() => {
+                setEmail(d.email);
+                setPassword(DEMO_PASSWORD);
+                setError(null);
+              }}
+            >
+              {d.label}: {d.email}
+            </Button>
+          ))}
+        </section>
+      )}
       <p className={s.authFoot}>
         New here? <Link to="/signup">Create an account</Link>
       </p>

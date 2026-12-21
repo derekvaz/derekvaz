@@ -137,3 +137,24 @@
   color: var(--text-secondary);
   margin: 0;
 }
+
+/* Test accounts panel on sign in (local demo backend only) */
+.demoLogins {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+}
+.demoTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.demoNote {
+  margin: 0 0 var(--space-1);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}

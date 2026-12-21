@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createLocalAdapter, type StorageLike } from './localAdapter';
+import { parseTicketInput } from '../lib/codes';
 import type { GuestpassApi } from './api';
 import type { EventInput } from './types';
 
@@ -181,5 +182,37 @@ describe('your data', () => {
     expect(await api.getSession()).toBeNull();
     await expect(api.getEvent(e.id)).rejects.toThrow(/could not be found/);
     await expect(api.signIn('host1@example.com', 'password123')).rejects.toThrow();
+  });
+});
+
+describe('demo test accounts', () => {
+  it('host and guest can sign in; the guest pass checks in at the host door', async () => {
+    const storage = new Mem();
+    const a = createLocalAdapter({ storage, now: () => NOW });
+    await a.signIn('guest@guestpass.test', 'guestpass-demo');
+    const passes = await a.myTickets();
+    expect(passes).toHaveLength(1);
+    expect(passes[0].code).toBe('DEMXPASS01');
+    await a.signOut();
+
+    await a.signIn('HOST@guestpass.test', 'guestpass-demo');
+    const t = await a.checkIn(passes[0].eventId, parseTicketInput('demxp-ass01')!);
+    expect(t.status).toBe('checked_in');
+    await expect(a.signIn('host@guestpass.test', 'wrong-password')).rejects.toThrow(/do not match/);
+  });
+
+  it('are added once to data saved before they existed, and a deleted one stays deleted', async () => {
+    const storage = new Mem();
+    const old = createLocalAdapter({ storage, now: () => NOW });
+    await old.listEvents({ start: NOW, end: NOW });
+    const saved = JSON.parse(storage.getItem('guestpass.local.v1')!);
+    saved.accounts = [];
+    delete saved.demoSeeded;
+    storage.setItem('guestpass.local.v1', JSON.stringify(saved));
+
+    const a = createLocalAdapter({ storage, now: () => NOW });
+    await a.signIn('guest@guestpass.test', 'guestpass-demo');
+    await a.deleteAccount();
+    await expect(a.signIn('guest@guestpass.test', 'guestpass-demo')).rejects.toThrow(/do not match/);
   });
 });

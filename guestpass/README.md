@@ -20,6 +20,16 @@ With no environment variables the app runs on a built-in demo backend that store
 `localStorage` and enforces the same permission rules as the database. It comes with sample
 events around Toronto; sign up with any email to host your own.
 
+Test accounts (demo backend only; the sign-in screen has buttons that fill them in):
+
+| Role | Email | Password | What's set up |
+| --- | --- | --- | --- |
+| Host | `host@guestpass.test` | `guestpass-demo` | Signs in as Oishi and hosts its events |
+| Guest | `guest@guestpass.test` | `guestpass-demo` | Holds a pass to Oishi's first event, code `DEMXP-ASS01` |
+
+They live only in the browser's local demo data, are never created in Supabase, and a deleted
+one stays deleted until that browser's site data is cleared.
+
 To use Supabase, copy `.env.example` to `.env.local` and fill in your project URL and anon key,
 then apply the schema:
 

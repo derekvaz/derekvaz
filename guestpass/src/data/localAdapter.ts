@@ -2,7 +2,7 @@ import { overlaps, isPast } from '../lib/dates';
 import { distanceMiles } from '../lib/geo';
 import { randomCode, randomId } from '../lib/codes';
 import type { GuestpassApi, SignUpInput } from './api';
-import { SEED_HOSTS, seedEvents } from './seed';
+import { DEMO_ACCOUNTS, DEMO_GUEST_PROFILE, DEMO_GUEST_TICKET_CODE, SEED_HOSTS, seedEvents } from './seed';
 import {
   ApiError,
   type EventInput,
@@ -33,6 +33,8 @@ interface Db {
   tickets: Ticket[];
   analytics: { name: string; at: string; userId: string | null; props: Record<string, unknown> }[];
   session: Session | null;
+  /** Set once the demo logins have been added, so a deleted demo account stays deleted. */
+  demoSeeded?: boolean;
 }
 
 export interface StorageLike {
@@ -70,11 +72,36 @@ export function createLocalAdapter(opts: { storage?: StorageLike; now?: () => Da
   const now = opts.now ?? (() => new Date());
   const listeners = new Set<(s: Session | null) => void>();
 
+  /** Adds the demo host and guest logins once, also to data saved before they existed. */
+  function seedDemo(db: Db): boolean {
+    if (db.demoSeeded) return false;
+    for (const a of DEMO_ACCOUNTS) {
+      if (!db.accounts.some((x) => x.id === a.id || x.email === a.email)) db.accounts.push({ ...a });
+    }
+    if (!db.profiles.some((p) => p.id === DEMO_GUEST_PROFILE.id)) db.profiles.push({ ...DEMO_GUEST_PROFILE });
+    const first = db.events.find((e) => e.id === 'seed-1' && e.status === 'active');
+    if (first && !db.tickets.some((t) => t.eventId === first.id && t.holderId === DEMO_GUEST_PROFILE.id)) {
+      db.tickets.push({
+        id: 'demo-guest-pass',
+        eventId: first.id,
+        holderId: DEMO_GUEST_PROFILE.id,
+        code: DEMO_GUEST_TICKET_CODE,
+        status: 'valid',
+        createdAt: now().toISOString(),
+        checkedInAt: null,
+      });
+    }
+    db.demoSeeded = true;
+    return true;
+  }
+
   function load(): Db {
     const raw = storage.getItem(KEY);
     if (raw) {
       try {
-        return JSON.parse(raw) as Db;
+        const db = JSON.parse(raw) as Db;
+        if (seedDemo(db)) storage.setItem(KEY, JSON.stringify(db));
+        return db;
       } catch {
         /* fall through to reseed */
       }
@@ -88,6 +115,7 @@ export function createLocalAdapter(opts: { storage?: StorageLike; now?: () => Da
       analytics: [],
       session: null,
     };
+    seedDemo(db);
     storage.setItem(KEY, JSON.stringify(db));
     return db;
   }

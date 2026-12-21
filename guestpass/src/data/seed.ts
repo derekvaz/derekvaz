@@ -84,3 +84,29 @@ export function seedEvents(now = new Date()): GPEvent[] {
     };
   });
 }
+
+/**
+ * Test logins for the local demo backend only (never used with Supabase). Shared password: guestpass-demo.
+ * The host signs in as Oishi and owns its events; the guest already holds a pass to Oishi's first event.
+ */
+export const DEMO_PASSWORD = 'guestpass-demo';
+const DEMO_PASSWORD_HASH = 'c9d39f0ce04d7d8470421bd4db2ae49af9457c811e7efb4aa21ffc3c3a0aa617'; // SHA-256 of 'guestpass-local:guestpass-demo'
+
+export const DEMO_LOGINS = [
+  { role: 'host', label: 'Host (Oishi)', email: 'host@guestpass.test', id: 'host-oishi' },
+  { role: 'guest', label: 'Guest', email: 'guest@guestpass.test', id: 'demo-guest' },
+] as const;
+
+export const DEMO_ACCOUNTS = DEMO_LOGINS.map((l) => ({ id: l.id, email: l.email, passwordHash: DEMO_PASSWORD_HASH }));
+
+export const DEMO_GUEST_PROFILE: Profile = {
+  id: 'demo-guest',
+  handle: 'demoguest',
+  displayName: 'Dana Demo',
+  bio: '',
+  avatarUrl: null,
+  createdAt: '2026-01-01T00:00:00Z',
+};
+
+/** Pass code DEMXP-ASS01: type it on the host's check-in screen. */
+export const DEMO_GUEST_TICKET_CODE = 'DEMXPASS01';
